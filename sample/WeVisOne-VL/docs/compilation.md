@@ -17,7 +17,7 @@ docker image inspect "$IMG" --format '{{.Id}}'
 bash scripts/download.sh "$WORK"
 ```
 
-`scripts/weights.sha256` 逐项校验主干、像素解码器、分词器和配置。下载脚本还校验源码包和原图。也可用 `WEVIS_MODEL_URL` 为最大的 `model.safetensors` 指定镜像；脚本仍校验官方 SHA256。原始主干大小为 9,661,250,408 字节，SHA256 为 `002c3ac0783af7c86dc28b282c84dd4bcd0c29dcb3b5e0d584492fe3212acb4a`。魔搭 WeChat-Vision 镜像在 revision `33c60b70dd52641631f9fa6894e2640bdd772fa7` 列出的文件长度和 SHA256 与官方相同。测试图来自官方 `demo/examples/images/parasol.jpg`，解码后用 bicubic 缩放到 256 × 256。两端输入的 RGB 像素 SHA256 应均为 `cd655ba62984ce224332c08d1803e1c1665a8881f335a0672b838404cbc3ee22`。许可见[上游代码](../licenses/WeVisOne-VL.txt)和[权重](../licenses/WeVisOne-VL-4B.txt)。
+`scripts/weights.sha256` 逐项校验主干、像素解码器、分词器和配置。下载脚本还校验源码包和原图。也可用 `WEVIS_MODEL_URL` 为最大的 `model.safetensors` 指定镜像；脚本仍校验官方 SHA256。原始主干大小为 9,661,250,408 字节，SHA256 为 `002c3ac0783af7c86dc28b282c84dd4bcd0c29dcb3b5e0d584492fe3212acb4a`。魔搭 WeChat-Vision 镜像在 revision `33c60b70dd52641631f9fa6894e2640bdd772fa7` 列出的文件长度和 SHA256 与官方相同。测试图来自官方 `demo/examples/images/parasol.jpg`，解码后用 bicubic 缩放到 256 × 256。两端输入的 RGB 像素 SHA256 应均为 `cd655ba62984ce224332c08d1803e1c1665a8881f335a0672b838404cbc3ee22`。许可见[上游代码](../licenses/WeVisOne-VL.txt)和[权重](../licenses/WeVisOne-VL-weights.txt)。
 
 ## 生成 BModel
 

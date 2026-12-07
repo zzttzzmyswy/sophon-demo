@@ -7,7 +7,7 @@
 #
 #===----------------------------------------------------------------------===#
 
-"""Run WeVisOne-VL-4B static single-image graphs with the libsophon BMRT binding."""
+"""Run WeVisOne-VL static single-image graphs with the libsophon BMRT binding."""
 
 import argparse
 import hashlib

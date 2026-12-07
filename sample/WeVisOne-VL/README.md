@@ -1,4 +1,4 @@
-# WeVisOne-VL-4B
+# WeVisOne-VL
 
 ## 目录
 
@@ -15,7 +15,7 @@
 
 ## 1. 简介与特性
 
-WeVisOne-VL-4B 可根据单张 RGB 图像和目标描述输出定位框，在抠图模式下还会为每个目标实例生成与原图同尺寸的 alpha 掩码。本例程在 CV84X6（BM1684X2）平台上基于 Python 与 libsophon BMRT 运行，源码与权重见[腾讯参考实现](https://github.com/Tencent/WeVisOne-VL/tree/80ecbdddb9526727c312f2c837d97e0ddf04e01f)与[原始权重](https://huggingface.co/tencent/WeVisOne-VL-4B/tree/6b44a45873b4bbc7dca383922504430dc60eca23)。
+本例程使用 WeVisOne-VL 的 4B 权重，根据单张 RGB 图像和目标描述输出定位框，并在抠图模式下为每个实例生成与原图同尺寸的 alpha 掩码。CV84X6（BM1684X2）上的推理通过 Python 和 libsophon BMRT 运行，源码与权重见[腾讯参考实现](https://github.com/Tencent/WeVisOne-VL/tree/80ecbdddb9526727c312f2c837d97e0ddf04e01f)与[原始权重](https://huggingface.co/tencent/WeVisOne-VL-4B/tree/6b44a45873b4bbc7dca383922504430dc60eca23)。
 
 - 推理规格：单图输入、batch 1、贪心解码，上下文上限为 256 token。
 - 模型精度：4 核主干采用 W4BF16 语言层、BF16 视觉编码器及 LM head；单核像素解码器采用 F16。
@@ -30,7 +30,7 @@ WeVisOne-VL-4B 可根据单张 RGB 图像和目标描述输出定位框，在抠
 请从 sophon-demo 仓库根目录或本例发布源码包的解压根目录进入例程目录，后续宿主机命令均在此目录执行：
 
 ```bash
-cd sample/WeVisOne-VL-4B
+cd sample/WeVisOne-VL
 python3 -m venv .venv-dfss && source .venv-dfss/bin/activate && python3 -m pip install dfss==1.11.1
 ```
 
@@ -44,7 +44,7 @@ python3 -m venv .venv-dfss && source .venv-dfss/bin/activate && python3 -m pip i
 ./scripts/download_bmodel.sh cv84x6_4b && sha256sum -c scripts/bmodels.sha256
 ```
 
-上述资源位于 DFSS 路径 `open@sophgo.com:/sophon-demo/WeVisOne-VL-4B/` 下，两份 BModel 的远端文件名与下方目录树一致，配套包 `wevisone-vl-4b-cv84x6-support-v0.1.1.tar.gz` 提供模型配置、提示词与示例图（参见[下载脚本](scripts/download_bmodel.sh)与[模型 SHA-256](scripts/bmodels.sha256)）。下载后的目录结构如下：
+脚本从 DFSS 下载两份 BModel 及配套的模型配置、提示词和示例图（参见[下载脚本](scripts/download_bmodel.sh)与[模型 SHA-256](scripts/bmodels.sha256)）。下载后的目录结构如下：
 
 ```text
 ├── models/CV84X6/

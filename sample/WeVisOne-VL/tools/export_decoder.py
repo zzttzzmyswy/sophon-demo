@@ -37,7 +37,7 @@ class Decoder(torch.nn.Module):
         side = torch.load(weights / "mask_decoder.pt", map_location="cpu", weights_only=True)
         cfg = Qwen3VLSegConfig.from_dict(side["cfg"])
         if tuple(cfg.vision_feature_layers) != (5, 11, 17, 23) or side["seg_token_id"] != 152678:
-            raise ValueError("unexpected WeVisOne-VL-4B decoder configuration")
+            raise ValueError("unexpected WeVisOne-VL 4B decoder configuration")
         self.model = WeVisOneMaskDecoder([1024] * 4, 2560, cfg)
         self.model.load_state_dict(side["state_dict"], strict=True)
         self.model.mask_predictor = MaskPredictor(self.model.mask_predictor.kernel)

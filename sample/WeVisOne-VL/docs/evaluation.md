@@ -34,7 +34,7 @@ docker run --rm -v "$SAMPLE:/sample:ro" -v "$WORK:/task" -w /task \
 在板端执行 `./scripts/auto_test.sh -m soc_test -t CV84X6` 后，在宿主机拉取产物并运行评分脚本（以下命令沿用 [Python 部署说明](../python/README.md) 中的 SSH 别名和目录路径）：
 
 ```bash
-scp -r wevis-board:WeVisOne-VL-4B/board-results "$WORK/"
+scp -r wevis-board:WeVisOne-VL/board-results "$WORK/"
 docker run --rm -v "$SAMPLE:/sample:ro" -v "$WORK:/task:ro" -w /task "$IMG" \
   python3 /sample/tools/evaluate.py reference board-results
 ```
@@ -93,10 +93,10 @@ docker run --rm -v "$SAMPLE:/sample:ro" -v "$WORK:/task" -w /task "$IMG" bash -l
   export PYTHONPATH=/task/refdeps:$upstream:$PYTHONPATH
   python3 /sample/tests/probe_decoder.py reference weights "$upstream/demo/examples/images/parasol.jpg" probe
 '
-ssh wevis-board 'mkdir -p ~/WeVisOne-VL-4B/probe'
-scp "$WORK/probe/input_ref_data.dat" wevis-board:WeVisOne-VL-4B/probe/
-ssh wevis-board 'cd ~/WeVisOne-VL-4B && .venv/bin/python tests/probe_decoder.py board models/CV84X6/wevisone_vl_4b_mask_f16_bm1684x2.bmodel probe'
-scp wevis-board:WeVisOne-VL-4B/probe/board.dat "$WORK/probe/"
+ssh wevis-board 'mkdir -p ~/WeVisOne-VL/probe'
+scp "$WORK/probe/input_ref_data.dat" wevis-board:WeVisOne-VL/probe/
+ssh wevis-board 'cd ~/WeVisOne-VL && .venv/bin/python tests/probe_decoder.py board models/CV84X6/wevisone_vl_4b_mask_f16_bm1684x2.bmodel probe'
+scp wevis-board:WeVisOne-VL/probe/board.dat "$WORK/probe/"
 docker run --rm -v "$SAMPLE:/sample:ro" -v "$WORK:/task:ro" -w /task "$IMG" \
   python3 /sample/tests/probe_decoder.py scores probe
 ```

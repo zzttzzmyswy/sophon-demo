@@ -1,4 +1,4 @@
-# WeVisOne-VL-4B Python 例程
+# WeVisOne-VL Python 例程
 
 `inference.py` 通过 C++17 BMRT 绑定执行 CV84X6 上的 BModel。以下命令从例程根目录运行。
 
@@ -12,14 +12,14 @@
 .venv-dfss/bin/python -m pip download --only-binary=:all: --no-deps --platform manylinux2014_aarch64 \
   --implementation cp --python-version 310 --abi cp310 --abi abi3 --abi none \
   -r python/requirements.txt -d wheels
-ssh wevis-board 'mkdir -p ~/WeVisOne-VL-4B'
-(set -o pipefail; tar -cf - cpp scripts python models datasets tests wheels | ssh wevis-board 'tar -xf - -C ~/WeVisOne-VL-4B')
+ssh wevis-board 'mkdir -p ~/WeVisOne-VL'
+(set -o pipefail; tar -cf - cpp scripts python models datasets tests wheels | ssh wevis-board 'tar -xf - -C ~/WeVisOne-VL')
 ```
 
 登录板端并安装依赖。venv 复用系统 pip 和 NumPy，其余五个包的版本见 [requirements.txt](requirements.txt)。
 
 ```bash
-cd ~/WeVisOne-VL-4B
+cd ~/WeVisOne-VL
 python3 -m venv --without-pip --system-site-packages .venv
 source .venv/bin/activate
 python -m pip install --no-index --find-links wheels --no-deps -r python/requirements.txt
@@ -32,7 +32,7 @@ sha256sum -c scripts/bmodels.sha256
 重新登录后，进入部署目录即可运行。模型和配置均相对例程源码定位。为不同任务或输入选择独立的输出目录。
 
 ```bash
-cd ~/WeVisOne-VL-4B
+cd ~/WeVisOne-VL
 .venv/bin/python python/inference.py --task referring --image datasets/parasol.png \
   --query 'the red umbrella in the lower center' --output results/referring
 .venv/bin/python python/inference.py --task matting --image datasets/parasol.png \
@@ -55,7 +55,7 @@ cd ~/WeVisOne-VL-4B
 在新的板端 shell 执行以下命令。脚本对每项任务预热 1 次、计时 3 次，写入 `board-results/referring/` 和 `board-results/matting/`。
 
 ```bash
-cd ~/WeVisOne-VL-4B
+cd ~/WeVisOne-VL
 source .venv/bin/activate
 ./scripts/auto_test.sh -m soc_test -t CV84X6 -d 0
 ```
